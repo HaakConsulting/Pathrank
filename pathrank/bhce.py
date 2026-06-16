@@ -25,10 +25,19 @@ DCSync) are out of scope here; we ingest what SharpHound emits directly.
 from __future__ import annotations
 
 import json
+import sys
 import zipfile
 from pathlib import Path
 
 from .graph import Edge, Graph, Node
+
+# A BloodHound export is untrusted input (it describes a client's AD and could
+# be tampered with). Two caps keep a hostile or corrupt archive from exhausting
+# memory: a per-file uncompressed-size limit (defeats zip bombs, since
+# ``z.read`` yields exactly ``ZipInfo.file_size`` bytes) and a member count
+# limit (defeats archives with millions of tiny entries).
+_MAX_FILE_BYTES = 512 * 1024 * 1024   # 512 MB per JSON file
+_MAX_MEMBERS = 10_000                 # JSON files in one export
 
 # ACL RightName -> our edge kind (identity where names already match).
 _ACE_MAP = {
@@ -53,14 +62,46 @@ _COMPUTER_LISTS = {
 def _iter_files(path: Path):
     if path.is_dir():
         for f in sorted(path.glob("*.json")):
-            yield json.loads(f.read_text())
+            if f.stat().st_size > _MAX_FILE_BYTES:
+                print(f"  ! skipping {f.name}: {f.stat().st_size} bytes "
+                      f"> {_MAX_FILE_BYTES} cap", file=sys.stderr)
+                continue
+            doc = _safe_load(f.read_text, f.name)
+            if doc is not None:
+                yield doc
     elif path.suffix.lower() == ".zip":
         with zipfile.ZipFile(path) as z:
-            for name in sorted(z.namelist()):
-                if name.lower().endswith(".json"):
-                    yield json.loads(z.read(name))
+            names = [n for n in sorted(z.namelist()) if n.lower().endswith(".json")]
+            if len(names) > _MAX_MEMBERS:
+                raise ValueError(
+                    f"export has {len(names)} JSON members (> {_MAX_MEMBERS}); refusing")
+            for name in names:
+                # zip-slip: never trust an archive member's path, even though we
+                # only read to memory (no extractall) and never touch disk.
+                if name.startswith("/") or ".." in Path(name).parts:
+                    print(f"  ! skipping unsafe zip entry {name!r}", file=sys.stderr)
+                    continue
+                # zip bomb: reject before reading, using the declared size.
+                if z.getinfo(name).file_size > _MAX_FILE_BYTES:
+                    print(f"  ! skipping {name}: uncompressed "
+                          f"{z.getinfo(name).file_size} bytes > {_MAX_FILE_BYTES} cap",
+                          file=sys.stderr)
+                    continue
+                doc = _safe_load(lambda: z.read(name), name)
+                if doc is not None:
+                    yield doc
     else:
         raise ValueError(f"expected a directory or .zip export, got {path}")
+
+
+def _safe_load(reader, name: str):
+    """Parse one JSON member; warn-and-skip a corrupt one instead of aborting
+    the whole export."""
+    try:
+        return json.loads(reader())
+    except json.JSONDecodeError as exc:
+        print(f"  ! skipping {name}: {exc}", file=sys.stderr)
+        return None
 
 
 def _results(block) -> list:

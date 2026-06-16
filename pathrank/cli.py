@@ -54,7 +54,9 @@ def main(argv: list[str]) -> int:
 
     ranked = rank(graph, tier, now=now)
 
-    print(f"\n  PathRank — {graph.domain}\n  {'='*52}")
+    print(f"\n  PathRank — {graph.domain}")
+    print("  by Haak Cybersecurity Consulting")
+    print(f"  {'='*52}")
     print("\n  IMPACT-RANKED PATHS (what actually matters):\n")
     for i, rp in enumerate(ranked, 1):
         flags = " [crosses cloud boundary]" if rp.crosses_boundary else ""

@@ -191,6 +191,13 @@ def main(argv: list[str]) -> int:
     host = rest[0] if len(rest) > 0 else "127.0.0.1"
     port = int(rest[1]) if len(rest) > 1 else 8765
 
+    # The payload contains the client's AD topology and is served without auth.
+    # Loopback is the only safe default; warn loudly if the operator widens it.
+    if host not in ("127.0.0.1", "::1", "localhost"):
+        print(f"  ! WARNING: binding to {host} exposes unauthenticated client "
+              f"AD data on the network; use 127.0.0.1 unless you mean this.",
+              file=sys.stderr)
+
     Handler.payload = build_payload(graph, tier, now)
     httpd = ThreadingHTTPServer((host, port), Handler)
     print(f"  PathRank UI  ->  http://{host}:{port}   ({graph.domain})")

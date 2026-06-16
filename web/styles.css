@@ -272,3 +272,14 @@ main {
   display: flex; align-items: center; justify-content: center;
   height: 100%; color: var(--fg-dim); font-size: 13px;
 }
+.credit {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  border-top: 1px solid var(--line);
+  color: var(--fg-dim);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-align: center;
+}
+.credit strong { color: var(--fg-mute); font-weight: 600; }

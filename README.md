@@ -2,6 +2,8 @@
 
 **Rank Active Directory / Entra attack paths by business impact — not by length.**
 
+Created and maintained by [**Haak Cybersecurity Consulting**](https://haak.com.mx).
+
 BloodHound answers *"how short is the path to Domain Admin?"*. In a real
 engagement that's the wrong question. A long, reliable, quiet path to the SAP
 production box matters more than a short, flaky, loud path to an intern's
