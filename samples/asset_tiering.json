@@ -1,0 +1,13 @@
+{
+  "description": "Business-criticality tiering. 0-10 (10 = crown jewel). This is the context BloodHound lacks.",
+  "default": 1,
+  "assets": {
+    "SRV-SAP-PROD": {"criticality": 10, "note": "Core ERP, financial data"},
+    "G-DA": {"criticality": 9, "note": "Domain Admins"},
+    "U-ADMIN": {"criticality": 9, "note": "Built-in administrator"},
+    "U-SVC-BACKUP": {"criticality": 6, "note": "Backup service account, broad rights"},
+    "G-HELPDESK": {"criticality": 4, "note": "Helpdesk group"},
+    "WS-014": {"criticality": 1, "note": "Standard workstation"},
+    "U-INTERN": {"criticality": 1, "note": "Intern account"}
+  }
+}

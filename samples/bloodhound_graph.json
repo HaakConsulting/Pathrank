@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "domain": "CORP.HAAKLAB.LOCAL",
+    "source": "bloodhound-ce-export (normalized)",
+    "collected": "2026-06-15T09:00:00Z"
+  },
+  "owned": ["U-JDOE"],
+  "nodes": [
+    {"id": "U-JDOE", "name": "JDOE@CORP", "type": "User"},
+    {"id": "WS-014", "name": "WS-014.CORP", "type": "Computer"},
+    {"id": "U-INTERN", "name": "INTERN@CORP", "type": "User"},
+    {"id": "G-HELPDESK", "name": "HELPDESK@CORP", "type": "Group"},
+    {"id": "U-SVC-BACKUP", "name": "SVC-BACKUP@CORP", "type": "User"},
+    {"id": "SRV-SAP-PROD", "name": "SRV-SAP-PROD.CORP", "type": "Computer"},
+    {"id": "G-DA", "name": "DOMAIN ADMINS@CORP", "type": "Group"},
+    {"id": "U-ADMIN", "name": "ADMINISTRATOR@CORP", "type": "User"}
+  ],
+  "edges": [
+    {"source": "U-JDOE", "target": "WS-014", "kind": "CanRDP"},
+    {"source": "WS-014", "target": "U-INTERN", "kind": "HasSession", "lastseen": "2026-06-15T08:40:00Z"},
+    {"source": "U-JDOE", "target": "G-HELPDESK", "kind": "MemberOf"},
+    {"source": "G-HELPDESK", "target": "U-SVC-BACKUP", "kind": "ForceChangePassword"},
+    {"source": "U-SVC-BACKUP", "target": "SRV-SAP-PROD", "kind": "AdminTo"},
+    {"source": "U-SVC-BACKUP", "target": "G-DA", "kind": "GenericAll"},
+    {"source": "G-DA", "target": "U-ADMIN", "kind": "MemberOf"}
+  ]
+}

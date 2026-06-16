@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Never commit real client BloodHound exports
+*.zip
+*_bloodhound_export/
+exports/
+*.bh.json
+
+# OS / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/

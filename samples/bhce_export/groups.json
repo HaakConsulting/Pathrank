@@ -1,0 +1,25 @@
+{
+  "meta": {"type": "groups", "count": 2, "version": 6},
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-1201",
+      "PrimaryKind": "Group",
+      "Properties": {"name": "HELPDESK@CORP.HAAKLAB.LOCAL"},
+      "Aces": [],
+      "Members": [
+        {"ObjectIdentifier": "S-1-5-21-CORP-1104", "ObjectType": "User"}
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-512",
+      "PrimaryKind": "Group",
+      "Properties": {"name": "DOMAIN ADMINS@CORP.HAAKLAB.LOCAL"},
+      "Aces": [
+        {"PrincipalSID": "S-1-5-21-CORP-1105", "PrincipalType": "User", "RightName": "GenericAll", "IsInherited": false}
+      ],
+      "Members": [
+        {"ObjectIdentifier": "S-1-5-21-CORP-500", "ObjectType": "User"}
+      ]
+    }
+  ]
+}

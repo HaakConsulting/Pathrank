@@ -1,0 +1,25 @@
+{
+  "meta": {"type": "users", "count": 3, "version": 6},
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-1104",
+      "PrimaryKind": "User",
+      "Properties": {"name": "JDOE@CORP.HAAKLAB.LOCAL", "enabled": true},
+      "Aces": []
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-1105",
+      "PrimaryKind": "User",
+      "Properties": {"name": "SVC-BACKUP@CORP.HAAKLAB.LOCAL", "enabled": true},
+      "Aces": [
+        {"PrincipalSID": "S-1-5-21-CORP-1201", "PrincipalType": "Group", "RightName": "ForceChangePassword", "IsInherited": false}
+      ]
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-500",
+      "PrimaryKind": "User",
+      "Properties": {"name": "ADMINISTRATOR@CORP.HAAKLAB.LOCAL", "enabled": true},
+      "Aces": []
+    }
+  ]
+}

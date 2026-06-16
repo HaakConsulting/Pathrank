@@ -1,0 +1,13 @@
+{
+  "description": "Business-criticality tiering keyed by BloodHound ObjectIdentifier (SID).",
+  "default": 1,
+  "assets": {
+    "S-1-5-21-CORP-1301": {"criticality": 10, "note": "Core ERP, financial data"},
+    "S-1-5-21-CORP-512": {"criticality": 9, "note": "Domain Admins"},
+    "S-1-5-21-CORP-500": {"criticality": 9, "note": "Built-in administrator"},
+    "S-1-5-21-CORP-1105": {"criticality": 6, "note": "Backup service account, broad rights"},
+    "S-1-5-21-CORP-1201": {"criticality": 4, "note": "Helpdesk group"},
+    "S-1-5-21-CORP-1310": {"criticality": 1, "note": "Standard workstation"},
+    "S-1-5-21-CORP-1106": {"criticality": 1, "note": "Intern account"}
+  }
+}

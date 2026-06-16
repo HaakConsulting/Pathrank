@@ -1,0 +1,15 @@
+{
+  "meta": {"type": "domains", "count": 1, "version": 6},
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP",
+      "PrimaryKind": "Domain",
+      "Properties": {"name": "CORP.HAAKLAB.LOCAL", "domain": "CORP.HAAKLAB.LOCAL"},
+      "Aces": [],
+      "ChildObjects": [
+        {"ObjectIdentifier": "S-1-5-21-CORP-1301", "ObjectType": "Computer"},
+        {"ObjectIdentifier": "S-1-5-21-CORP-1104", "ObjectType": "User"}
+      ]
+    }
+  ]
+}

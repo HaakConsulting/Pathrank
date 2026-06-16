@@ -1,0 +1,28 @@
+{
+  "meta": {"type": "computers", "count": 2, "version": 6},
+  "data": [
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-1301",
+      "PrimaryKind": "Computer",
+      "Properties": {"name": "SRV-SAP-PROD.CORP.HAAKLAB.LOCAL", "enabled": true},
+      "Aces": [],
+      "LocalAdmins": {"Collected": true, "Results": [
+        {"ObjectIdentifier": "S-1-5-21-CORP-1105", "ObjectType": "User"}
+      ]},
+      "RemoteDesktopUsers": {"Collected": true, "Results": []},
+      "Sessions": {"Collected": true, "Results": []}
+    },
+    {
+      "ObjectIdentifier": "S-1-5-21-CORP-1310",
+      "PrimaryKind": "Computer",
+      "Properties": {"name": "WS-014.CORP.HAAKLAB.LOCAL", "enabled": true},
+      "Aces": [],
+      "RemoteDesktopUsers": {"Collected": true, "Results": [
+        {"ObjectIdentifier": "S-1-5-21-CORP-1104", "ObjectType": "User"}
+      ]},
+      "Sessions": {"Collected": true, "Results": [
+        {"UserSID": "S-1-5-21-CORP-1106", "ComputerSID": "S-1-5-21-CORP-1310"}
+      ]}
+    }
+  ]
+}

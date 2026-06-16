@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PathRank</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">PATH<span class="rank">RANK</span></div>
+    <div class="domain" id="domain">—</div>
+    <div class="counts" id="counts"></div>
+  </header>
+
+  <div class="toolbar">
+    <span class="lbl">Sort by</span>
+    <div class="toggle" id="toggle">
+      <button data-mode="length">Shortest path</button>
+      <button data-mode="impact" class="active">Business impact</button>
+    </div>
+    <div class="verdict" id="verdict"></div>
+  </div>
+
+  <div class="remediation" id="remediation"></div>
+
+  <main>
+    <section class="list" id="list"></section>
+    <section class="detail">
+      <div class="graph-wrap"><div id="graph"></div></div>
+      <div class="evidence" id="evidence">
+        <div class="empty">Select a path to inspect its graph and evidence.</div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/vendor/cytoscape.min.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
